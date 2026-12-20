@@ -1,0 +1,26 @@
+# All Node modules
+node_modules/
+
+# React frontend
+civicai-frontend/node_modules/
+civicai-frontend/dist/
+
+# Spring Boot backend
+civicai-backend/target/
+civicai-backend/uploads/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# IDE files
+.idea/
+*.class
+
+# OS files
+.DS_Store
+Thumbs.db
