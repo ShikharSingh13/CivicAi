@@ -23,6 +23,7 @@ import Schemes from './pages/Schemes'
 import ReportComplaint from './pages/ReportComplaint'
 import ComplaintTracking from './pages/ComplaintTracking'
 import BackendTest from './pages/BackendTest'
+import UserDashboard from './pages/UserDashboard'
 
 function Home() {
   return (
@@ -388,6 +389,7 @@ function App() {
       <Route path="/report-complaint" element={<ReportComplaint />} />
       <Route path="/track-complaint" element={<ComplaintTracking />} />
       <Route path="/backend-test" element={<BackendTest />} />
+      <Route path="/user-dashboard" element={<UserDashboard />} />
     </Routes>
   )
 }
