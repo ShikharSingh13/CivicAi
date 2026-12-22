@@ -9,6 +9,9 @@ api.interceptors.request.use(
     (config) => {
         const token = localStorage.getItem('token')
 
+        console.log('API REQUEST:', config.method, config.url)
+        console.log('TOKEN AVAILABLE:', Boolean(token))
+
         if (token) {
             config.headers.Authorization = `Bearer ${token}`
         }

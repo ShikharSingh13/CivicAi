@@ -1,3 +1,4 @@
+
 package com.civicai.security;
 
 import org.springframework.context.annotation.Bean;
@@ -10,6 +11,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
+import org.springframework.web.cors.CorsConfigurationSource;
 
 @Configuration
 public class SecurityConfig {
@@ -38,28 +40,32 @@ public class SecurityConfig {
 
 	@Bean
 	public AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
+
 		return configuration.getAuthenticationManager();
 	}
 
 	@Bean
-	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+	public SecurityFilterChain securityFilterChain(HttpSecurity http, CorsConfigurationSource corsConfigurationSource)
+			throws Exception {
 
-		http.csrf(csrf -> csrf.disable()).authenticationProvider(authenticationProvider())
+		http.csrf(csrf -> csrf.disable()).cors(cors -> cors.configurationSource(corsConfigurationSource))
+				.authenticationProvider(authenticationProvider())
 				.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
 				.authorizeHttpRequests(auth -> auth.requestMatchers("/api/health", "/api/auth/**").permitAll()
-						.anyRequest().authenticated());
+						.requestMatchers("/api/admin/**").hasRole("ADMIN").requestMatchers("/api/officer/**")
+						.hasRole("OFFICER").requestMatchers("/api/user/**").hasRole("USER").anyRequest()
+						.authenticated());
 
 		return http.build();
 	}
+
 	@Bean
-	public FilterRegistrationBean<JwtAuthenticationFilter> jwtFilterRegistration(
-	        JwtAuthenticationFilter filter) {
+	public FilterRegistrationBean<JwtAuthenticationFilter> jwtFilterRegistration(JwtAuthenticationFilter filter) {
 
-	    FilterRegistrationBean<JwtAuthenticationFilter> registration =
-	            new FilterRegistrationBean<>(filter);
+		FilterRegistrationBean<JwtAuthenticationFilter> registration = new FilterRegistrationBean<>(filter);
 
-	    registration.setEnabled(false);
+		registration.setEnabled(false);
 
-	    return registration;
+		return registration;
 	}
 }
